@@ -1,7 +1,7 @@
 // ───────────── edit here ─────────────
 const SITE = {
-  email: "",              // e.g. "you@example.com" (leave empty to hide the button)
-  instagram: "",          // full URL, e.g. "https://instagram.com/yourhandle"
+  email: "sneha.sachin.shenoy@gmail.com",
+  instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
   today: 7,               // current challenge day
