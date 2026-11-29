@@ -1,0 +1,148 @@
+// ───────────── edit here ─────────────
+const SITE = {
+  email: "",              // e.g. "you@example.com" (leave empty to hide the button)
+  instagram: "",          // full URL, e.g. "https://instagram.com/yourhandle"
+  github: "https://github.com/snehashenoy-ux",
+  repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
+  today: 7,               // current challenge day
+};
+
+// One object per shipped day. Newest goes at the end; the page shows newest first.
+// media: "video" uses media/dNN.mp4 + media/dNN.jpg, "image" uses media/dNN.jpg.
+const PROJECTS = [
+  { day: 1, title: "Brief → bubble diagram → plan", tool: "Python",
+    blurb: "A local LLM turns a design brief into a room programme, drawn as a bubble diagram and packed into a footprint.",
+    input: "Design brief", output: "Bubble diagram + plan", stack: "Ollama · networkx",
+    dir: "day-01-bubble-diagram", media: "image" },
+  { day: 2, title: "AI pattern → parametric facade", tool: "Grasshopper",
+    blurb: "An AI-generated pattern drives 336 facade apertures: bright areas open up, dark areas close.",
+    input: "Image prompt", output: "Perforated facade", stack: "Draw Things · Rhino",
+    dir: "day-02-ai-pattern-facade", media: "image" },
+  { day: 3, title: "Fluffy noise", tool: "TouchDesigner",
+    blurb: "Animated noise on geometry, rendered as fine lines and blurred over itself so it reads as fur.",
+    input: "Noise", output: "Animated fur", stack: "TouchDesigner",
+    dir: "day-03-touchdesigner-fluffy-noise", media: "video" },
+  { day: 4, title: "Can CLIP read architectural style?", tool: "ML",
+    blurb: "49 building photos, 11 style labels, zero training. CLIP got 73% right, and some of its errors are arguably right too.",
+    input: "49 photos", output: "Style labels · 73%", stack: "open_clip · Python",
+    dir: "day-04-clip-style-classifier", media: "image" },
+  { day: 5, title: "One photo → 3D point cloud", tool: "ML · Web",
+    blurb: "Depth Anything V2 runs in your browser on WebGPU and turns one photo into a point cloud you can export.",
+    input: "One photo", output: "Point cloud (.ply)", stack: "ONNX · WebGPU · Three.js",
+    dir: "day-05-depth-point-cloud", media: "video", live: "https://photo-to-point-cloud.pages.dev" },
+  { day: 6, title: "Prompt → pavilion", tool: "Grasshopper",
+    blurb: "A sentence becomes parameters through a local LLM, and Grasshopper turns them into a Voronoi gridshell.",
+    input: "One sentence", output: "Voronoi gridshell", stack: "Ollama · pydantic · GH",
+    dir: "day-06-prompt-to-pavilion", media: "video" },
+  { day: 7, title: "This website", tool: "Web",
+    blurb: "Website v0: plain HTML and CSS on GitHub Pages, drawn like a blueprint.",
+    input: "Six projects", output: "This page", stack: "HTML · CSS · Pages",
+    dir: "", media: "here" },
+];
+// ─────────────────────────────────────
+
+const pad = (n, w = 2) => String(n).padStart(w, "0");
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// status
+const shipped = PROJECTS.map((p) => p.day);
+$("day-count").textContent = `${pad(SITE.today, 3)} / 100`;
+const last = [...PROJECTS].reverse().find((p) => p.media !== "here") || PROJECTS.at(-1);
+$("last-ship").textContent = last.title.split("→").pop().trim().slice(0, 18);
+$("work-count").textContent = `${pad(PROJECTS.length)} projects · newest first`;
+$("year").textContent = new Date().getFullYear();
+
+// 100-cell grid
+const g = $("grid100");
+g.setAttribute("aria-label", `${PROJECTS.length} of 100 days shipped`);
+for (let d = 1; d <= 100; d++) {
+  if (shipped.includes(d)) {
+    const a = document.createElement("a");
+    a.href = `#day-${pad(d)}`;
+    a.title = `Day ${pad(d)}`;
+    a.setAttribute("aria-label", `Day ${d}: ${PROJECTS.find((p) => p.day === d).title}`);
+    g.append(a);
+  } else {
+    const s = document.createElement("span");
+    if (d === SITE.today + 1) s.className = "today";
+    g.append(s);
+  }
+}
+
+// marquee (content twice so the loop is seamless)
+const words = [...PROJECTS].reverse().map((p) => `Day ${pad(p.day)} ${p.title} ✱`);
+$("marquee").innerHTML = [...words, ...words].map((w) => `<span>${esc(w)}</span>`).join("");
+
+// cards
+const cards = $("cards");
+for (const p of [...PROJECTS].reverse()) {
+  const id = `d${pad(p.day)}`;
+  let media;
+  if (p.media === "video") {
+    media = `<video muted loop playsinline preload="none" poster="media/${id}.jpg" aria-label="${esc(p.title)}, preview video"><source src="media/${id}.mp4" type="video/mp4"></video>`;
+  } else if (p.media === "image") {
+    media = `<img src="media/${id}.jpg" alt="${esc(p.title)}, output" loading="lazy" width="720" height="900">`;
+  } else {
+    media = `<div class="here">You are<br>here<small>[ day ${pad(p.day)} · v0 ]</small></div>`;
+  }
+  const links = [];
+  if (p.live) links.push(`<a class="live" href="${p.live}" target="_blank" rel="noopener">Try it live ↗</a>`);
+  if (p.dir) links.push(`<a href="${SITE.repo}${p.dir}" target="_blank" rel="noopener">Code ↗</a>`);
+  else links.push(`<a href="${SITE.github}" target="_blank" rel="noopener">GitHub ↗</a>`);
+
+  const li = document.createElement("li");
+  li.className = "card";
+  li.id = `day-${pad(p.day)}`;
+  li.innerHTML = `
+    <div class="card-top"><span class="num">${pad(p.day)}</span><span>${esc(p.tool)}</span></div>
+    <div class="media">${media}<span class="corner tl"></span><span class="corner br"></span></div>
+    <h3>${esc(p.title)}</h3>
+    <p class="blurb">${esc(p.blurb)}</p>
+    <dl class="rows">
+      <div><dt>In</dt><dd>${esc(p.input)}</dd></div>
+      <div><dt>Out</dt><dd>${esc(p.output)}</dd></div>
+      <div><dt>Stack</dt><dd>${esc(p.stack)}</dd></div>
+    </dl>
+    <div class="card-links">${links.join("")}</div>`;
+  cards.append(li);
+}
+
+// play videos only while on screen, and never if the visitor prefers less motion
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!calm && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    }
+  }, { threshold: 0.35 });
+  document.querySelectorAll(".media video").forEach((v) => io.observe(v));
+}
+
+// links
+const setLink = (el, href, mailto) => {
+  if (!href) { el.closest("li") ? el.closest("li").remove() : el.remove(); return; }
+  el.href = mailto ? `mailto:${href}` : href;
+};
+setLink($("l-email"), SITE.email, true);
+setLink($("l-instagram"), SITE.instagram);
+setLink($("l-github"), SITE.github);
+$("cta-github").href = SITE.repo.replace(/\/tree\/main\/$/, "");
+
+// blueprint / whiteprint
+const root = document.documentElement, btn = $("mode");
+const apply = (m) => {
+  if (m === "white") root.dataset.print = "white"; else delete root.dataset.print;
+  btn.textContent = `Print: ${m === "white" ? "whiteprint" : "blueprint"}`;
+  btn.setAttribute("aria-pressed", String(m === "white"));
+  document.querySelector('meta[name="theme-color"]').content = m === "white" ? "#F2F5F8" : "#0A1626";
+};
+let mode = "blue";
+try { mode = localStorage.getItem("print") || "blue"; } catch {}
+apply(mode);
+btn.addEventListener("click", () => {
+  mode = mode === "white" ? "blue" : "white";
+  apply(mode);
+  try { localStorage.setItem("print", mode); } catch {}
+});

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneha Shenoy · 100 Days of AI × Architecture</title>
+<meta name="description" content="Architect at IAAC Barcelona building one AI tool for architecture every day for 100 days, in public.">
+<meta property="og:title" content="Sneha Shenoy · 100 Days of AI × Architecture">
+<meta property="og:description" content="One AI tool for architects, every day, built in public.">
+<meta property="og:image" content="media/d06.jpg">
+<meta name="theme-color" content="#0A1626">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A1626'/%3E%3Cpath d='M16 6v20M9 13l7-7 7 7' stroke='%23CFE6FF' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="bar wrap" id="top">
+  <a class="cell logo" href="#top" aria-label="Back to top">↑</a>
+  <span class="cell who">Sneha Shenoy <span class="slash">—</span> <span class="role">Architect / IAAC Barcelona</span></span>
+  <nav class="nav" aria-label="Main">
+    <a class="cell" href="#work">Work</a>
+    <a class="cell" href="#about">About</a>
+    <a class="cell fill" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="hero-main">
+      <p class="tag">// sheet 001 · index</p>
+      <h1 id="title" class="display">100 days<br>AI × arch</h1>
+      <p class="lede">One AI tool for architects, every day, built in public. Code, models, and what broke along the way.</p>
+      <div class="ctas">
+        <a class="pill solid" href="#work">See the work →</a>
+        <a class="pill" id="cta-github" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <aside class="hud" aria-label="Project status">
+      <dl class="rows">
+        <div><dt>Status</dt><dd><span class="blink" aria-hidden="true">●</span> Building</dd></div>
+        <div><dt>Day</dt><dd id="day-count">—</dd></div>
+        <div><dt>Phase</dt><dd>1 · Ship ugly</dd></div>
+        <div><dt>Last ship</dt><dd id="last-ship">—</dd></div>
+      </dl>
+      <div class="grid100" id="grid100" role="img" aria-label="Progress grid"></div>
+      <p class="legend"><span class="sq on"></span> shipped <span class="sq"></span> to come</p>
+    </aside>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+  <section class="wrap" id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 id="work-h" class="display sm">Work</h2>
+      <span class="mono" id="work-count"></span>
+    </div>
+    <ol class="cards" id="cards"></ol>
+  </section>
+
+  <section class="wrap about" id="about" aria-labelledby="about-h">
+    <div class="sec-head">
+      <h2 id="about-h" class="display sm">About</h2>
+      <span class="mono">sheet 002</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm an architect doing a master's at IAAC in Barcelona. For 100 days I'm building one small AI project a day: tools that turn briefs into plans, photos into point clouds, and sentences into pavilions.</p>
+        <p>The rule is to ship every day, even when it's ugly. Everything is open source, including what didn't work.</p>
+      </div>
+      <dl class="rows spec">
+        <div><dt>Function</dt><dd>Architect</dd></div>
+        <div><dt>Base</dt><dd>Barcelona</dd></div>
+        <div><dt>School</dt><dd>IAAC</dd></div>
+        <div><dt>Tools</dt><dd>Python · Grasshopper · TouchDesigner</dd></div>
+        <div><dt>Models</dt><dd>LLMs · CLIP · Depth Anything</dd></div>
+        <div><dt>Open to</dt><dd>Collabs · internships · coffee</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="display xl">Say hi →</h2>
+  <ul class="links">
+    <li><a class="pill solid" id="l-email" href="#">Email</a></li>
+    <li><a class="pill" id="l-instagram" href="#" target="_blank" rel="noopener">Instagram ↗</a></li>
+    <li><a class="pill" id="l-github" href="#" target="_blank" rel="noopener">GitHub ↗</a></li>
+  </ul>
+  <div class="foot mono">
+    <span>© <span id="year"></span> Sneha Shenoy</span>
+    <button class="mode" id="mode" type="button" aria-pressed="false">Print: blueprint</button>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
