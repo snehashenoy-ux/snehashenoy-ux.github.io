@@ -4,7 +4,7 @@ const SITE = {
   instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
-  today: 7,               // current challenge day
+  today: 8,               // current challenge day
 };
 
 // One object per shipped day. Newest goes at the end; the page shows newest first.
@@ -38,6 +38,10 @@ const PROJECTS = [
     blurb: "Website v0: plain HTML and CSS on GitHub Pages, drawn like a blueprint.",
     input: "Six projects", output: "This page", stack: "HTML · CSS · Pages",
     dir: "", media: "here" },
+  { day: 8, title: "Competition brief → area schedule", tool: "Python",
+    blurb: "A local LLM reads a competition brief PDF and writes the area schedule. Python checks every row against the page it came from.",
+    input: "Brief PDF", output: "Area schedule (CSV)", stack: "Ollama · pydantic · pypdf",
+    dir: "day-08-competition-brief-parser", media: "video" },
 ];
 // ─────────────────────────────────────
 
