@@ -4,7 +4,7 @@ const SITE = {
   instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
-  today: 12,              // current challenge day
+  today: 13,              // current challenge day
 };
 
 // One object per shipped day. Newest goes at the end; the page shows newest first.
@@ -58,6 +58,10 @@ const PROJECTS = [
     blurb: "Zoning, but make it Tetris. Stack retail, office and housing inside the setbacks and sky plane, and reach FAR 5.0 in 30 pieces.",
     input: "Falling programme", output: "FAR score", stack: "p5.js · Pages",
     dir: "day-12-massing-tetris", media: "image", live: "https://snehashenoy-ux.github.io/100-days-ai-arch/day-12-massing-tetris/" },
+  { day: 13, title: "Scanned plan → wall vectors", tool: "Python",
+    blurb: "A 1920s floor plan scan becomes 152 wall segments and 102 columns as SVG. OpenCV keeps only ink that is thick, long and straight.",
+    input: "Plan scan", output: "Walls (SVG + JSON)", stack: "OpenCV · scikit-image",
+    dir: "day-13-floor-plan-vectoriser", media: "image" },
 ];
 // ─────────────────────────────────────
 
