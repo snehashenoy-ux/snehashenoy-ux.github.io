@@ -61,7 +61,7 @@ const PROJECTS = [
   { day: 13, title: "Scanned plan → wall vectors", tool: "Python",
     blurb: "A 1920s floor plan scan becomes 152 wall segments and 102 columns as SVG. OpenCV keeps only ink that is thick, long and straight.",
     input: "Plan scan", output: "Walls (SVG + JSON)", stack: "OpenCV · scikit-image",
-    dir: "day-13-floor-plan-vectoriser", media: "image" },
+    dir: "day-13-floor-plan-vectoriser", media: "video" },
 ];
 // ─────────────────────────────────────
 
