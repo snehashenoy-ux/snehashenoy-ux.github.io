@@ -53,7 +53,7 @@ const PROJECTS = [
   { day: 12, title: "Massing Tetris", tool: "Web · Game",
     blurb: "Zoning, but make it Tetris. Stack retail, office and housing inside the setbacks and sky plane, and reach FAR 5.0 in 30 pieces.",
     input: "Falling programme", output: "FAR score", stack: "p5.js · Pages",
-    dir: "day-12-massing-tetris", media: "image", live: "play/massing-tetris/" },
+    dir: "day-12-massing-tetris", media: "image", live: "https://snehashenoy-ux.github.io/100-days-ai-arch/day-12-massing-tetris/" },
 ];
 // ─────────────────────────────────────
 
