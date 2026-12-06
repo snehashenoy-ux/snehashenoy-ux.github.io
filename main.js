@@ -4,7 +4,7 @@ const SITE = {
   instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
-  today: 9,               // current challenge day
+  today: 12,              // current challenge day
 };
 
 // One object per shipped day. Newest goes at the end; the page shows newest first.
@@ -46,6 +46,10 @@ const PROJECTS = [
     blurb: "A Ladybug sun study of a Barcelona block. A local LLM suggests which wing to lower, and a physics check catches its bad ideas.",
     input: "Wing heights", output: "Sun hours + advice", stack: "Ladybug · Ollama · GH",
     dir: "day-09-sun-hours-advisor", media: "video" },
+  { day: 12, title: "Massing Tetris", tool: "Web · Game",
+    blurb: "Zoning, but make it Tetris. Stack retail, office and housing inside the setbacks and sky plane, and reach FAR 5.0 in 30 pieces.",
+    input: "Falling programme", output: "FAR score", stack: "p5.js · Pages",
+    dir: "day-12-massing-tetris", media: "image", live: "play/massing-tetris/" },
 ];
 // ─────────────────────────────────────
 
