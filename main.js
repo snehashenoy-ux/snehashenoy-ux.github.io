@@ -4,7 +4,7 @@ const SITE = {
   instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
-  today: 8,               // current challenge day
+  today: 9,               // current challenge day
 };
 
 // One object per shipped day. Newest goes at the end; the page shows newest first.
@@ -42,6 +42,10 @@ const PROJECTS = [
     blurb: "A local LLM reads a competition brief PDF and writes the area schedule. Python checks every row against the page it came from.",
     input: "Brief PDF", output: "Area schedule (CSV)", stack: "Ollama · pydantic · pypdf",
     dir: "day-08-competition-brief-parser", media: "video" },
+  { day: 9, title: "Sun hours → AI advisor", tool: "Grasshopper",
+    blurb: "A Ladybug sun study of a Barcelona block. A local LLM suggests which wing to lower, and a physics check catches its bad ideas.",
+    input: "Wing heights", output: "Sun hours + advice", stack: "Ladybug · Ollama · GH",
+    dir: "day-09-sun-hours-advisor", media: "video" },
 ];
 // ─────────────────────────────────────
 
