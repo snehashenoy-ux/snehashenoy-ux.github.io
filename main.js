@@ -53,7 +53,7 @@ const PROJECTS = [
   { day: 11, title: "Daylight surrogate", tool: "ML",
     blurb: "800 sun simulations of a Barcelona block teach a tiny neural network to predict courtyard sun from 4 wing heights: 7 hours of simulation in 4 ms.",
     input: "4 wing heights", output: "Courtyard sun hours", stack: "PyTorch · Ladybug · pandas",
-    dir: "day-11-daylight-surrogate", media: "image" },
+    dir: "day-11-daylight-surrogate", media: "video" },
   { day: 12, title: "Massing Tetris", tool: "Web · Game",
     blurb: "Zoning, but make it Tetris. Stack retail, office and housing inside the setbacks and sky plane, and reach FAR 5.0 in 30 pieces.",
     input: "Falling programme", output: "FAR score", stack: "p5.js · Pages",
