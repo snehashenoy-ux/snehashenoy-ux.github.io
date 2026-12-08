@@ -4,7 +4,7 @@ const SITE = {
   instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
-  today: 13,              // current challenge day
+  today: 14,              // current challenge day
 };
 
 // One object per shipped day. Newest goes at the end; the page shows newest first.
@@ -62,6 +62,10 @@ const PROJECTS = [
     blurb: "A 1920s floor plan scan becomes 152 wall segments and 102 columns as SVG. OpenCV keeps only ink that is thick, long and straight.",
     input: "Plan scan", output: "Walls (SVG + JSON)", stack: "OpenCV · scikit-image",
     dir: "day-13-floor-plan-vectoriser", media: "video" },
+  { day: 14, title: "Wall vectors → Rhino model", tool: "Python · Rhino",
+    blurb: "The Day 13 walls become a DXF in real feet with 76 rooms, opened and extruded in Rhino. A local LLM labelled the rooms from geometry alone, and a five-line size rule beat it (49% vs 34%).",
+    input: "Wall vectors", output: "DXF + Rhino model", stack: "ezdxf · Ollama · Rhino 8",
+    dir: "day-14-floor-plan-to-rhino", media: "video" },
 ];
 // ─────────────────────────────────────
 
