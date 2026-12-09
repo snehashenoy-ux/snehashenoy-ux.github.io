@@ -4,7 +4,7 @@ const SITE = {
   instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
-  today: 15,              // current challenge day
+  today: 16,              // current challenge day
 };
 
 // One object per shipped day. Newest goes at the end; the page shows newest first.
@@ -70,6 +70,10 @@ const PROJECTS = [
     blurb: "A Hops component sends a brief to a local LLM, which writes the room programme. Python lays it out along a corridor and returns walls with doors cut, straight onto the canvas.",
     input: "Text brief", output: "Plan + 3D walls", stack: "Hops · Flask · Ollama",
     dir: "day-15-llm-hops", media: "video" },
+  { day: 16, title: "Text → massing", tool: "Python · Grasshopper",
+    blurb: "Describe a building in one sentence. A local LLM picks 11 bounded numbers, Python builds the floors, and Hops returns the massing. Change one word and the building changes with it.",
+    input: "One sentence", output: "Massing (Breps)", stack: "Hops · Ollama · pydantic",
+    dir: "day-16-text-to-massing", media: "video" },
 ];
 // ─────────────────────────────────────
 
