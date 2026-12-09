@@ -4,7 +4,7 @@ const SITE = {
   instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
-  today: 14,              // current challenge day
+  today: 15,              // current challenge day
 };
 
 // One object per shipped day. Newest goes at the end; the page shows newest first.
@@ -66,6 +66,10 @@ const PROJECTS = [
     blurb: "The Day 13 walls become a DXF in real feet with 76 rooms, opened and extruded in Rhino. A local LLM labelled the rooms from geometry alone, and a five-line size rule beat it (49% vs 34%).",
     input: "Wall vectors", output: "DXF + Rhino model", stack: "ezdxf · Ollama · Rhino 8",
     dir: "day-14-floor-plan-to-rhino", media: "video" },
+  { day: 15, title: "Brief → plan, inside Grasshopper", tool: "Python · Grasshopper",
+    blurb: "A Hops component sends a brief to a local LLM, which writes the room programme. Python lays it out along a corridor and returns walls with doors cut, straight onto the canvas.",
+    input: "Text brief", output: "Plan + 3D walls", stack: "Hops · Flask · Ollama",
+    dir: "day-15-llm-hops", media: "video" },
 ];
 // ─────────────────────────────────────
 
