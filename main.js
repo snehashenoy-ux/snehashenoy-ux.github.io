@@ -4,7 +4,7 @@ const SITE = {
   instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
-  today: 16,              // current challenge day
+  today: 17,              // current challenge day
 };
 
 // One object per shipped day. Newest goes at the end; the page shows newest first.
@@ -74,6 +74,10 @@ const PROJECTS = [
     blurb: "Describe a building in one sentence. A local LLM picks 11 bounded numbers, Python builds the floors, and Hops returns the massing. Change one word and the building changes with it.",
     input: "One sentence", output: "Massing (Breps)", stack: "Hops · Ollama · pydantic",
     dir: "day-16-text-to-massing", media: "video" },
+  { day: 17, title: "Stir a photo with your finger", tool: "TouchDesigner",
+    blurb: "One photo becomes 449k points with an AI depth model. Hand tracking drives them live: pinch and the photo lifts into 3D, point and the room twists around your fingertip.",
+    input: "One photo + your hands", output: "Live point cloud", stack: "MediaPipe · OSC · GLSL",
+    dir: "day-17-point-cloud-td", media: "video" },
 ];
 // ─────────────────────────────────────
 
