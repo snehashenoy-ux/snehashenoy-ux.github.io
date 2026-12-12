@@ -4,7 +4,7 @@ const SITE = {
   instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
-  today: 17,              // current challenge day
+  today: 19,              // current challenge day
 };
 
 // One object per shipped day. Newest goes at the end; the page shows newest first.
@@ -78,6 +78,14 @@ const PROJECTS = [
     blurb: "One photo becomes 449k points with an AI depth model. Hand tracking drives them live: pinch and the photo lifts into 3D, point and the room twists around your fingertip.",
     input: "One photo + your hands", output: "Live point cloud", stack: "MediaPipe · OSC · GLSL",
     dir: "day-17-point-cloud-td", media: "video" },
+  { day: 18, title: "Green View Index", tool: "ML",
+    blurb: "How much of a street view is leaves? A segmentation model labels every pixel of ten street photos and ranks them by greenery. Pondicherry wins at 52%: its trees are the sky.",
+    input: "Street photos", output: "Ranked % greenery", stack: "SegFormer (ADE20K) · PyTorch · Pillow",
+    dir: "day-18-green-view-index", media: "video" },
+  { day: 19, title: "Ask the Building Code", tool: "ML · Web",
+    blurb: "Ask Spain's building code a question in English. A local model answers from the PDF only, quotes the sentence it used, cites the page and highlights it. Stairs in housing: 1.00 m, or 0.80 m inside one home.",
+    input: "A question", output: "Cited answer + page", stack: "Ollama · Chroma · Streamlit",
+    dir: "day-19-building-code-rag", media: "image" },
 ];
 // ─────────────────────────────────────
 
