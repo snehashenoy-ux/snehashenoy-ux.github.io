@@ -83,7 +83,7 @@ const PROJECTS = [
     input: "Street photos", output: "Ranked % greenery", stack: "SegFormer (ADE20K) · PyTorch · Pillow",
     dir: "day-18-green-view-index", media: "video" },
   { day: 19, title: "Ask the Building Code", tool: "ML · Web",
-    blurb: "Ask Spain's building code a question in English. A local model answers from the PDF only, quotes the sentence it used, cites the page and highlights it. Stairs in housing: 1.00 m, or 0.80 m inside one home.",
+    blurb: "Ask the building code a question: Spain's CTE or England's Approved Documents K and M. A local model answers from the PDF only, quotes the sentence it used, cites the page and highlights it. Guarding on a house balcony: 1100 mm [K p. 24].",
     input: "A question", output: "Cited answer + page", stack: "Ollama · Chroma · Streamlit",
     dir: "day-19-building-code-rag", media: "image" },
 ];
