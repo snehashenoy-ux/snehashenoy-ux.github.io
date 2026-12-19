@@ -4,7 +4,7 @@ const SITE = {
   instagram: "https://www.instagram.com/sneha.computes/",
   github: "https://github.com/snehashenoy-ux",
   repo: "https://github.com/snehashenoy-ux/100-days-ai-arch/tree/main/",
-  today: 19,              // current challenge day
+  today: 22,              // current challenge day
 };
 
 // One object per shipped day. Newest goes at the end; the page shows newest first.
@@ -86,6 +86,18 @@ const PROJECTS = [
     blurb: "Ask the building code a question: Spain's CTE or England's Approved Documents K and M. A local model answers from the PDF only, quotes the sentence it used, cites the page and highlights it. Guarding on a house balcony: 1100 mm [K p. 24].",
     input: "A question", output: "Cited answer + page", stack: "Ollama · Chroma · Streamlit",
     dir: "day-19-building-code-rag", media: "image" },
+  { day: 20, title: "Facade optimiser", tool: "Grasshopper",
+    blurb: "A genetic algorithm sets twelve windows on a Barcelona facade for the most daylight and the least summer heat. 361 designs later it keeps the same glass but moves it up under the balcony: 7% less heat.",
+    input: "12 window sliders", output: "Evolved facade", stack: "Galapagos · Ladybug · GhPython",
+    dir: "day-20-facade-optimiser", media: "video" },
+  { day: 21, title: "Facade trade-offs, explained", tool: "Grasshopper · ML",
+    blurb: "48 of the 361 facades can't be beaten on both daylight and heat. Three of them go to a local LLM through Hops, which explains the trade-off to a client in words. It got the maths wrong, so Python does the numbers and checks every sentence.",
+    input: "Day 20's 361 designs", output: "Pareto front + client text", stack: "Hops · Ollama · pydantic",
+    dir: "day-21-facade-pareto", media: "video" },
+  { day: 22, title: "Floor plans that check themselves", tool: "Python",
+    blurb: "A local LLM lays out a two-bed flat; Python checks areas, widths, doors and windows and sends every problem back to fix. Raw coordinates never passed. Once the model only picked the arrangement and Python did the sizes, a plan passed in round 4.",
+    input: "A room brief", output: "Plan that passes", stack: "Ollama · shapely · pydantic",
+    dir: "day-22-constraint-floor-plans", media: "video" },
 ];
 // ─────────────────────────────────────
 
